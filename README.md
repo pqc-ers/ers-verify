@@ -1,5 +1,13 @@
 # ers-verify
 
+## Project status
+
+> [!WARNING]
+> Version 0.1.0 is experimental and not ready for production use.
+> The API may change before version 1.0. The current implementation does not claim full RFC 4998 compliance, TR-ESOR compliance or post-quantum security.
+
+The current implementation focuses on a single, unencrypted archive time-stamp. The supported verification profile is referred to as **ERS-1B** within this project.
+
 **Independent, offline verification of cryptographic evidence records in Rust.**
 
 `ers-verify` is an open-source Rust library for verifying Evidence Records (RFC 4998) and their associated cryptographic time-stamps (RFC 3161).
@@ -20,14 +28,6 @@ Digital evidence may need to remain verifiable for decades. During that time, so
 - **Fail closed** — Missing, unsupported or inconclusive evidence cannot produce a successful verification result.
 - **Explicit trust** — Trust anchors, verification time and revocation information are supplied by the caller.
 - **Minimal dependencies** — Written in Rust, using Bouncy Castle Rust for cryptographic operations rather than implementing cryptographic primitives from scratch.
-
-## Project status
-
-> [!WARNING]
-> Version 0.1.0 is experimental and not ready for production use.
-> The API may change before version 1.0. The current implementation does not claim full RFC 4998 compliance, TR-ESOR compliance or post-quantum security.
-
-The current implementation focuses on a single, unencrypted archive time-stamp. The supported verification profile is referred to as **ERS-1B** within this project.
 
 ## Features
 
