@@ -1,0 +1,5 @@
+# N1: PrintableString; the RDNs are shown in reverse order.
+certificate: cert-name-printable.der
+subject: "CN=a,O=b,C=PL"
+issuer: "CN=pqc-ers Test TSA CA,O=pqc-ers Test PKI"
+serial: "4001"

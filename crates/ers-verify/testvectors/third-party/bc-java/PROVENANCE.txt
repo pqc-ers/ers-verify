@@ -1,0 +1,76 @@
+# Provenance of the Bouncy Castle Java fixture (Phase 1c step 9g; docs/cross-checks.md,
+# Section 12; docs/ausstellung.md, Section 16). Written by GenerateBcRecord.java through
+# cargo xtask bc-record; do not edit.
+# Implementation: Bouncy Castle Java 1.87 (Maven Central, sha256 below). It builds the
+# time-stamp request (ERSArchiveTimeStampGenerator.generateTimeStampRequest), the token and the
+# response (TimeStampTokenGenerator, TimeStampResponseGenerator: RSA PKCS#1 v1.5 with SHA-256,
+# signingCertificateV2 with issuerSerial, certificates x0 and CA, CRLs of CA and root), the hash
+# tree and the Evidence Records (ERSArchiveTimeStampGenerator, ERSEvidenceRecordGenerator), and
+# every encoding (getEncoded("DER") of Bouncy Castle Java).
+# Independence: the driver program (GenerateBcRecord.java) and the test PKI (keys, certificates,
+# CRLs from crates/ers-verify/testvectors/generate.ps1) are this project's; the records, hash
+# trees and tokens are built by Bouncy Castle Java. Bouncy Castle Java and Bouncy Castle Rust,
+# which this project uses, come from the same organisation, from separate code bases.
+# Test data only: the TSA key is the published test key "tsa" of test-keys.json; the CRLs are
+# dated after genTime and are the current CRLs at T_ref, as in the seal vectors.
+# genTime and signingTime 2026-06-01T12:00:00Z; policy 2.999.10.1.
+jar: 12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa bcprov-jdk18on-1.87.jar
+jar: a44be2660d72ed88673372b8cc2d53a25a5aaf27122fb803ed93f07147536aa1 bcpkix-jdk18on-1.87.jar
+jar: af46dd381553fdc466cd0c18f8bf2144c7dbcb7337eee3e16cab15e96613ddf0 bcutil-jdk18on-1.87.jar
+input: tsp/cert-root-ca.der sha256 295eb70d6a660ba7bf056f7aff06533d95550c4edb2bad328c0302156c45097f
+input: tsp/cert-tsa-ca.der sha256 be506ee38ca459eb8b47fcb0dc3258ea27933888c10272ed496306eb9b5f46d7
+input: tsp/cert-tsa.der sha256 68e7214563b01c80fe484a9bf5f827de712df5e75c501bac97dec653bd966a97
+input: tsp/crl-ca-current.der sha256 6c8b11a9967581fbeb1d3406a3e091e65b09ae43999341b377edcbf02e68e68e
+input: tsp/crl-root-current.der sha256 9a8f8ec8623e69265e65a09cbb4009803541733c53f6b4fd0bfb84760c69c63a
+input: test-keys.json key "tsa" (PKCS #8) sha256 461eb4490b13d06a12c3b51b40ec69ac512e4e8445e3f6738dacbc7eccfc4c7a
+file: single-request.tsq
+sha256: fabb29b21995a7802d2c20a9f4816e7e32f43054335c5c3075ef0c4be482dd37
+fact: default encoding of Bouncy Castle Java = its DER encoding
+file: single-response.tsr
+sha256: 733cedf57ed5b2a90ccaa3acb4c4c36105baa130882ce90eddd928e2fb798d99
+fact: default encoding of Bouncy Castle Java = its DER encoding
+file: single-record.der
+sha256: bc6240aef22cf07d9e6b65af9d05ff3b6b7d9d13cc3a9921074436cf9b38f094
+fact: default encoding of Bouncy Castle Java = its DER encoding
+file: document-1.txt
+sha256: bc3d00f5e7b01db0950ecdcaf6cf6ec0a0cd60c94fd0dad68633c5d7c677718c
+fact: document 1 (input, not generated)
+file: five-request.tsq
+sha256: 1b8d8edda4525e5ef6a02c1a9a14162bf9f62e62c90abd21ca582c2db6505be4
+fact: default encoding of Bouncy Castle Java = its DER encoding
+file: five-response.tsr
+sha256: a06e165546c4f720a3a4d3e6603545617fa016a3765e8e750b5055b46bbc44fe
+fact: default encoding of Bouncy Castle Java = its DER encoding
+file: five-record-1.der
+sha256: c1d629a533df090d1c0e913d5bea3dd44addce5d7f18580f3c17890020b84bd3
+fact: default encoding of Bouncy Castle Java = its DER encoding
+file: five-record-2.der
+sha256: 7fda1936469007b766a03b8c22331f881170d7c95d9d73cdd3b502ad937d1505
+fact: default encoding of Bouncy Castle Java = its DER encoding
+file: five-record-3.der
+sha256: e5b2b61805d28c038a7a559d932d9ac8df8ced75f14ea5ed4bd132e6b5c0e999
+fact: default encoding of Bouncy Castle Java = its DER encoding
+file: five-record-4.der
+sha256: 9fbb170951fe43af583715cbc7032f9189b1005957919bd25a81b6344ec12583
+fact: default encoding of Bouncy Castle Java = its DER encoding
+file: five-record-5.der
+sha256: aa837aa1e99cb9a07553e8b1d94cffb2cdcec0edafb52344fa4f4731fb40922d
+fact: default encoding of Bouncy Castle Java = its DER encoding
+file: document-2.txt
+sha256: cbf72eb9c981fd0b222b7560ad62aba18f7eb6a3be1dea8c572909eacae9946b
+fact: document 2 (input, not generated)
+file: document-3.txt
+sha256: 234548169a7d1362719d4872a01132d477bb5b63aff1a99dfe33aa5aa4fffc0a
+fact: document 3 (input, not generated)
+file: document-4.txt
+sha256: 28678ba9e16d4f32ad6ede2cf49de637cf8b3daf04a03ffd6326f04fc3850e78
+fact: document 4 (input, not generated)
+file: document-5.txt
+sha256: cc281d979c72466fe9717020630bb6ff85339c98596195ca65da96fd2e39e635
+fact: document 5 (input, not generated)
+file: GenerateBcRecord.java
+sha256: 5a7bbf3cfc0d418caa7507938ae92a87b31297add95c0df95ce2f29507cc035b
+fact: generator (input, not generated)
+verification_time: 2027-01-15T00:00:00Z (T_ref of the tests, as the seal vectors: after genTime, within the validity of all three certificates and of both CRLs)
+expected: single-record.der with document-1.txt: ValidComplete (embedded CRLs passed as current, anchor tsp/cert-root-ca.der with policy 2.999.10.1); TR-ESOR hints exactly signingTime (1.2.840.113549.1.9.5), CMSAlgorithmProtection (1.2.840.113549.1.9.52) and TrustAnchorNotEmbedded
+expected: five-record-k.der with document-k.txt (k = 1..5): ValidComplete (as single-record.der); TR-ESOR hints exactly signingTime, CMSAlgorithmProtection, FirstPartialHashtreeSingleValue and TrustAnchorNotEmbedded. Bouncy Castle Java puts only H(document) into the first list of reducedHashtree and every sibling into a list of its own; the verifier carries that first list forward unchanged (docs/vertrauensmodell.md, Section 11; RFC 6283, Section 3.1.1; finding CC-20, resolved by Phase 1c step 9h)

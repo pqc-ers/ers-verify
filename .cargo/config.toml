@@ -1,0 +1,4 @@
+# `cargo xtask <task>`: the developer tasks (reproduction check, cross-checks, Bouncy Castle Java
+# fixture, tool versions; README, "Developer tasks").
+[alias]
+xtask = "run --quiet --package xtask --"

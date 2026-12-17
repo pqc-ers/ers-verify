@@ -1,0 +1,27 @@
+[package]
+name = "ers-verify"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "Offline verifier of RFC 4998 Evidence Records with RFC 3161 time-stamps"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/pqc-ers/ers-verify"
+readme = "../../README.md"
+keywords = ["rfc4998", "evidence-record", "timestamp", "rfc3161", "verification"]
+categories = ["cryptography"]
+publish = false
+
+[dependencies]
+# Bouncy Castle Rust is not on crates.io. `rev` pins the commit for every project that depends on
+# ers-verify through Git, not only for this repository's Cargo.lock.
+bouncycastle-core = { git = "https://github.com/bcgit/bc-rust", rev = "fe3cfc8c52a58ec4a2a1240f8467ca6f414c0f29" }
+bouncycastle-digest = { git = "https://github.com/bcgit/bc-rust", rev = "fe3cfc8c52a58ec4a2a1240f8467ca6f414c0f29" }
+# ASN.1/DER, CMS, TSP and RFC 4998 types. The `digest` feature enables `ers`;
+# `rsa` enables RSA verification, `ecdsa` ECDSA verification (crate bouncycastle-ec of the same
+# commit); profile ERS-1B uses RSASSA-PKCS1-v1_5, RSASSA-PSS in the profile's form and ECDSA on
+# P-256 and P-384 (README, "Profile ERS-1B").
+bouncycastle-pkix = { git = "https://github.com/bcgit/bc-rust", rev = "fe3cfc8c52a58ec4a2a1240f8467ca6f414c0f29", default-features = false, features = ["alloc", "digest", "ecdsa", "rsa"] }
+thiserror = "2.0.21"
+
+[lints]
+workspace = true

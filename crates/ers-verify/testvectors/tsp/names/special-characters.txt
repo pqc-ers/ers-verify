@@ -1,0 +1,6 @@
+# N2: " + , ; < > \ escaped everywhere, "#" and space at the start, space at the end; "=" and an inner "#" not.
+# The value back\41 has a real backslash, shown as \\41.
+certificate: cert-name-special-characters.der
+subject: "CN=back\\41,CN=a=b,CN=in#side,CN=\#start,CN=\ ,CN=trail \ ,CN=trail\ ,CN=\  two,CN=\ lead,CN=a\"b\+c\,d\;e\<f\>g\\h"
+issuer: "CN=pqc-ers Test TSA CA,O=pqc-ers Test PKI"
+serial: "4002"

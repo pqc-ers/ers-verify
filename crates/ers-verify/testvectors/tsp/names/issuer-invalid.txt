@@ -1,0 +1,3 @@
+# Only the issuer is invalid (UTF-8), the subject is valid: no name is shown, not even the subject.
+certificate: cert-name-issuer-invalid.der
+names: unavailable

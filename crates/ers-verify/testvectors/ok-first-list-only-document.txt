@@ -1,0 +1,7 @@
+# A single list holding only the document hash: carried forward, the root is the document hash.
+alg: sha256
+doc: 34c97c33413d9d44be7130dd56846c91d9fe5bac68a4e363dd11ab16b5cf0490
+root: 34c97c33413d9d44be7130dd56846c91d9fe5bac68a4e363dd11ab16b5cf0490
+list: 34c97c33413d9d44be7130dd56846c91d9fe5bac68a4e363dd11ab16b5cf0490
+expect: ok
+carried: yes

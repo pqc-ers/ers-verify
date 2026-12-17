@@ -1,0 +1,9 @@
+# N7: each octet of a #hex value is one unit (the # belongs to the first): the cut falls between two octets.
+certificate: cert-name-cut-hex.der
+subject: "2.999.40.11=#048196abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+issuer: "CN=pqc-ers Test TSA CA,O=pqc-ers Test PKI"
+serial: "4012"
+limit: 256
+subject_limited: "2.999.40.11=#048196abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+subject_truncated: true
+subject_chars: 319

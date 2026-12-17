@@ -1,0 +1,11 @@
+# encryptionInfo present and an empty archiveTimeStampSequence: invalid before S3.
+case: err-encryption-info-no-archive-time-stamp
+rule: S1, S3
+document: 646f6b756d656e742d34
+record: 301d020101300d300b0609608648016503040201a10706032a030405003000
+verification_time: 2027-01-15T00:00:00Z
+anchor: cert-root-ca.der policy=2.999.10.1
+current_crl: crl-ca-current.der
+current_crl: crl-root-current.der
+expect: NoArchiveTimeStamp
+tsa_certificate: NoTimestampReport

@@ -1,0 +1,6 @@
+# N4: every attribute without a short name is its dotted OID with # and the hex of the whole value, even a valid string.
+# A CN of an unknown type is # and the hex of the whole value.
+certificate: cert-name-oid-attributes.der
+subject: "CN=#04020102,2.999.40.1=#0c0178,1.2.840.113549.1.9.1=#160b6140622e6578616d706c65,2.5.4.5=#13023432,2.5.4.97=#0c0e56415444452d3132333435363738"
+issuer: "CN=pqc-ers Test TSA CA,O=pqc-ers Test PKI"
+serial: "4004"

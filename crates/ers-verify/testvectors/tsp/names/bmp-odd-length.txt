@@ -1,0 +1,3 @@
+# N5: CN is a BMPString of three octets: the certificate does not decode, no name is shown.
+certificate: cert-name-bmp-odd-length.der
+names: unavailable

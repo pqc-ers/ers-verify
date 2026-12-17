@@ -1,0 +1,5 @@
+# The TSA CA of the test PKI.
+certificate: cert-tsa-ca.der
+subject: "CN=pqc-ers Test TSA CA,O=pqc-ers Test PKI"
+issuer: "CN=pqc-ers Test Root CA,O=pqc-ers Test PKI"
+serial: "1002"

@@ -1,0 +1,141 @@
+name: CI
+
+# Pushes to main and pull requests; a branch with a pull request is checked once, through it.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # The pinned OpenSSL of the generators (crates/ers-verify/testvectors/generate.ps1,
+  # $OPENSSL_VERSION and $OPENSSL_SOURCE_SHA256), built from source for `cargo xtask repro`.
+  OPENSSL_VERSION: 3.5.10
+  OPENSSL_SOURCE_SHA256: 809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03
+
+jobs:
+  check:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            repro: true
+          - os: windows-latest
+            repro: true
+          # No reproduction check on macOS: .NET offers no SHA-3 on Apple platforms, which
+          # crates/ers-verify/testvectors/generate.ps1 needs (`cargo xtask tools` shows it).
+          - os: macos-latest
+            repro: false
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # rustup is preinstalled on the runner. Without arguments it installs the
+      # toolchain and components pinned in rust-toolchain.toml.
+      - name: Install Rust toolchain from rust-toolchain.toml
+        run: |
+          rustup toolchain install
+          rustup show active-toolchain
+          cargo --version
+          cargo fmt --version
+          cargo clippy --version
+
+      - name: Cache cargo registry, git dependencies and target
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: ${{ runner.os }}-cargo-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run tests
+        run: cargo test --workspace
+
+      - name: Run clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      # The generators need PowerShell 7.5 or later (.NET 9 or later). Installed only if missing.
+      - name: Install PowerShell 7.5 or later if missing
+        run: |
+          if command -v pwsh >/dev/null &&
+            pwsh -NoProfile -Command 'exit [int]($PSVersionTable.PSVersion -lt [version]"7.5")'; then
+            echo "pwsh present"
+          else
+            case "$RUNNER_OS" in
+            Linux) sudo snap install powershell --classic ;;
+            macOS) brew install powershell ;;
+            Windows) winget install --id Microsoft.PowerShell --source winget --silent \
+              --accept-package-agreements --accept-source-agreements ;;
+            esac
+          fi
+          pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString(); [Environment]::Version.ToString()'
+
+      - name: Cache OpenSSL ${{ env.OPENSSL_VERSION }}
+        if: matrix.repro
+        id: openssl-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/openssl-${{ env.OPENSSL_VERSION }}
+          key: ${{ runner.os }}-openssl-${{ env.OPENSSL_VERSION }}-${{ env.OPENSSL_SOURCE_SHA256 }}
+
+      - name: Download OpenSSL ${{ env.OPENSSL_VERSION }} source
+        if: matrix.repro && steps.openssl-cache.outputs.cache-hit != 'true'
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL -o openssl.tar.gz \
+            "https://github.com/openssl/openssl/releases/download/openssl-$OPENSSL_VERSION/openssl-$OPENSSL_VERSION.tar.gz"
+          echo "$OPENSSL_SOURCE_SHA256  openssl.tar.gz" | sha256sum -c -
+          tar xzf openssl.tar.gz
+
+      # Static build as in crates/ers-verify/testvectors/README.md, section "Regenerating".
+      - name: Build OpenSSL ${{ env.OPENSSL_VERSION }} (Linux)
+        if: matrix.repro && runner.os == 'Linux' && steps.openssl-cache.outputs.cache-hit != 'true'
+        working-directory: ${{ runner.temp }}/openssl-${{ env.OPENSSL_VERSION }}
+        run: |
+          ./Configure linux-x86_64 no-shared no-module --prefix="$HOME/openssl-$OPENSSL_VERSION" \
+            --openssldir="$HOME/openssl-$OPENSSL_VERSION/ssl" --libdir=lib
+          make -j"$(nproc)" >/dev/null
+          make install_sw >/dev/null
+
+      - name: Build OpenSSL ${{ env.OPENSSL_VERSION }} (Windows)
+        if: matrix.repro && runner.os == 'Windows' && steps.openssl-cache.outputs.cache-hit != 'true'
+        working-directory: ${{ runner.temp }}/openssl-${{ env.OPENSSL_VERSION }}
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do set VSROOT=%%i
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          C:\Strawberry\perl\bin\perl.exe Configure VC-WIN64A no-shared no-module no-asm --prefix=%USERPROFILE%\openssl-%OPENSSL_VERSION% --openssldir=%USERPROFILE%\openssl-%OPENSSL_VERSION%\ssl || exit /b 1
+          nmake || exit /b 1
+          nmake install_sw || exit /b 1
+
+      - name: Set ERS_OPENSSL
+        if: matrix.repro
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            echo "ERS_OPENSSL=$(cygpath -w "$HOME/openssl-$OPENSSL_VERSION/bin/openssl.exe")" >> "$GITHUB_ENV"
+          else
+            echo "ERS_OPENSSL=$HOME/openssl-$OPENSSL_VERSION/bin/openssl" >> "$GITHUB_ENV"
+          fi
+
+      - name: Show tools
+        run: cargo xtask tools
+
+      - name: Check byte-identical reproduction of the test vectors
+        if: matrix.repro
+        run: cargo xtask repro

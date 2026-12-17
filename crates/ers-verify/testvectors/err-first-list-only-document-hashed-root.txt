@@ -1,0 +1,6 @@
+# A single list holding only the document hash with the root H(h): no alternative computation.
+alg: sha256
+doc: 34c97c33413d9d44be7130dd56846c91d9fe5bac68a4e363dd11ab16b5cf0490
+root: b640c3f5f1e966890377833f2a0d1d940ff105a902700e14beb87813eb8b7ebe
+list: 34c97c33413d9d44be7130dd56846c91d9fe5bac68a4e363dd11ab16b5cf0490
+expect: RootMismatch

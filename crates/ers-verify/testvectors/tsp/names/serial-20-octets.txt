@@ -1,0 +1,5 @@
+# N10: serial number 20 octets, shown as its content octets in lowercase hex, a leading 00 included.
+certificate: cert-name-serial-20-octets.der
+subject: "CN=pqc-ers Test TSA,O=pqc-ers Test PKI"
+issuer: "CN=pqc-ers Test TSA CA,O=pqc-ers Test PKI"
+serial: "7f0102030405060708090a0b0c0d0e0f10111213"

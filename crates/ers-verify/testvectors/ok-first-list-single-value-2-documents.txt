@@ -1,0 +1,8 @@
+# Document 1 of 2 with the lists [h1], [h0]: the carried root equals the root of the pair.
+alg: sha256
+doc: 46b6cd097180d97d5b13edb766e7c84b3454ec04dc1a54d76b793d5a55816c4c
+root: 50161b262960b0d2527bb2cc24c054197a1106038937f0d85490df4277428d11
+list: 46b6cd097180d97d5b13edb766e7c84b3454ec04dc1a54d76b793d5a55816c4c
+list: 34c97c33413d9d44be7130dd56846c91d9fe5bac68a4e363dd11ab16b5cf0490
+expect: ok
+carried: yes

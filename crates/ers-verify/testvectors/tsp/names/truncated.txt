@@ -1,0 +1,3 @@
+# N9a: the certificate without its last octet does not decode, no name is shown.
+certificate: cert-name-truncated.der
+names: unavailable

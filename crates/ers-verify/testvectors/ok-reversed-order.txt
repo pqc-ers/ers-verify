@@ -1,0 +1,8 @@
+# Proof for document 5 of 7 with each list reversed.
+# The verifier sorts the values independently of their stored order.
+alg: sha256
+doc: 2ebff0f0e8a78ccfc92e37e1172ebdd8c5df1e04fd99d0b795920597d67eb2fc
+root: 772a78298572ae4bea19b5763958f60e7f63b379039ffc44e85a1f75ba5eccad
+list: 5dcb55fb558d608f0ddae83f7a59c2d540f4c3add8d889896b6936722520d87e 2ebff0f0e8a78ccfc92e37e1172ebdd8c5df1e04fd99d0b795920597d67eb2fc 2e435f1bb89102bab60e6c98e0e24a85fdb6cc042457f93c57e978a905da8955
+list: 0446c73a135d147ebf73ad8ae9204fd9412e6d8db4231d40e4d56a9b614b8edc 50161b262960b0d2527bb2cc24c054197a1106038937f0d85490df4277428d11
+expect: ok

@@ -1,0 +1,3 @@
+# CN is a PrintableString "@" (not in its alphabet): the certificate does not decode, no name is shown.
+certificate: cert-name-printable-alphabet.der
+names: unavailable

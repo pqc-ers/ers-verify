@@ -1,0 +1,8 @@
+# Document 0 of 5 with a first list holding only h1: the single value is not the document hash.
+alg: sha256
+doc: 34c97c33413d9d44be7130dd56846c91d9fe5bac68a4e363dd11ab16b5cf0490
+root: 934fec84e138544dd34ce318387fef9f8dbf90838e4443a69c5f3babeef8f2f7
+list: 46b6cd097180d97d5b13edb766e7c84b3454ec04dc1a54d76b793d5a55816c4c
+list: 34c97c33413d9d44be7130dd56846c91d9fe5bac68a4e363dd11ab16b5cf0490
+list: 0d6ff6e2355db7cdc3856c6d8751f3d18450ed2430439a65bc9f6e742ea0c25b
+expect: DocumentHashNotFound

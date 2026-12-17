@@ -1,0 +1,3 @@
+# N5: CN is a BMPString with the surrogates D83D DE00: the certificate does not decode, no name is shown.
+certificate: cert-name-bmp-surrogate.der
+names: unavailable

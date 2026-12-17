@@ -1,0 +1,5 @@
+# N7: an empty subject is the empty string.
+certificate: cert-name-empty.der
+subject: ""
+issuer: "CN=pqc-ers Test TSA CA,O=pqc-ers Test PKI"
+serial: "400c"

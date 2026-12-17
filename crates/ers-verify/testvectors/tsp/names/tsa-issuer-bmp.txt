@@ -1,0 +1,5 @@
+# N8: the issuer CN is a BMPString, shown as the subject of cert-tsa-ca-utf8.der.
+certificate: cert-tsa-issuer-bmp.der
+subject: "CN=pqc-ers Test TSA,O=pqc-ers Test PKI"
+issuer: "CN=pqc-ers Test TSA CA,O=pqc-ers Test PKI"
+serial: "1041"

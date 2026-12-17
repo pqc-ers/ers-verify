@@ -1,0 +1,5 @@
+# N8b: the issuer differs from the subject of cert-tsa-ca.der in ASCII case.
+certificate: cert-tsa-issuer-case.der
+subject: "CN=pqc-ers Test TSA,O=pqc-ers Test PKI"
+issuer: "CN=PQC-ERS Test TSA CA,O=pqc-ers Test PKI"
+serial: "1043"

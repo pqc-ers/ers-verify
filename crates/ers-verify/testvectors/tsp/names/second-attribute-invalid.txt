@@ -1,0 +1,3 @@
+# N9c: only the second attribute of a multi-valued RDN is invalid (UTF-8): no partial name is shown.
+certificate: cert-name-second-attribute-invalid.der
+names: unavailable

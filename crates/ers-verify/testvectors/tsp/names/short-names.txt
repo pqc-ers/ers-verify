@@ -1,0 +1,5 @@
+# The short names ST, STREET, DC (IA5String) and OU.
+certificate: cert-name-short-names.der
+subject: "CN=n,OU=Unit,STREET=Hauptstr. 1,ST=Bayern,DC=example,DC=org"
+issuer: "CN=pqc-ers Test TSA CA,O=pqc-ers Test PKI"
+serial: "4018"

@@ -1,0 +1,3 @@
+# N9c: only the second RDN is invalid (UTF-8): no partial name is shown.
+certificate: cert-name-second-rdn-invalid.der
+names: unavailable

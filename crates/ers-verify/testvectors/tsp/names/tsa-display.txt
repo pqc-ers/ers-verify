@@ -1,0 +1,9 @@
+# The x0 of ok-name-x0-display: escapes, and a subject of 314 characters.
+certificate: cert-tsa-display.der
+subject: "CN=a\1Bb\00c\0Dd\0Ae\09f\7Fg,CN=h\C2\85i\E2\80\AEj\E2\80\A8k\D0\B0l\CC\81m,CN=\C2\BFÀÖ\C3\97Øö\C3\B7øÿĀıſ\C6\80,O=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+issuer: "CN=pqc-ers Test TSA CA,O=pqc-ers Test PKI"
+serial: "1044"
+limit: 256
+subject_limited: "CN=a\1Bb\00c\0Dd\0Ae\09f\7Fg,CN=h\C2\85i\E2\80\AEj\E2\80\A8k\D0\B0l\CC\81m,CN=\C2\BFÀÖ\C3\97Øö\C3\B7øÿĀıſ\C6\80,O=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+subject_truncated: true
+subject_chars: 314

@@ -1,0 +1,3 @@
+# N5: CN is a UniversalString with the surrogate D800: the certificate does not decode, no name is shown.
+certificate: cert-name-universal-surrogate.der
+names: unavailable

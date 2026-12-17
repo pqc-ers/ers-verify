@@ -1,0 +1,6 @@
+# N5: BMPString and UniversalString are decoded; U+0141 is plain, U+1F600 escaped per UTF-8 octet.
+# A TeletexString is # and the hex of the whole value.
+certificate: cert-name-bmp-universal-teletex.der
+subject: "L=Zürich,CN=Ł\F0\9F\98\80,O=#1403616263"
+issuer: "CN=pqc-ers Test TSA CA,O=pqc-ers Test PKI"
+serial: "4005"

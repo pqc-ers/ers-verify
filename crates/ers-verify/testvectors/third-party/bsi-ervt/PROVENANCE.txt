@@ -1,0 +1,30 @@
+# Provenance of the BSI ERVerifyTool third-party fixture (tests/third_party.rs).
+# Source: https://github.com/de-bund-bsi-tr-esor/ERVerifyTool, commit
+# c341b4ee7030f28dcb0af57d023954e361d9e5a3 (2025-04-02), test resources
+# commons/src/test/resources/bin/example.ers.b64 (sha256 d02e637fd45acf3e46cceecba0e89e5d2046b7ac3fca6e0c15fc2517bb833ed4)
+# and commons/src/test/resources/bin/example.tif.b64 (sha256 627585402ca2c1a9a1d9daf1633157a5af439f54953f944d4bdf6e600189b293),
+# both last changed in commit 8683b5eb9db81bcb532295a6c285a4d79e79c761. Decoded with `base64 -d`, otherwise unchanged.
+# ERVerifyTool's own test (cli/src/test/java/de/bund/bsi/tr_esor/checktool/TestMain.java, erForBinary)
+# expects the overall result InsufficientInformation for this pair.
+# Licence: Apache License 2.0 (LICENSE, copied unchanged from the repository root at that commit;
+# the repository has no NOTICE file). Test data of a Governikus test TSA; no keys, nothing secret.
+# Created by neither this project nor its scripts: the first RFC 4998 record of another implementation.
+
+file: record.der
+sha256: 566ea28fbc2e543ec70bf68e5be9db860bddf3126a0818c9195d9412a94be460
+fact: the Evidence Record (8707 octets): one ArchiveTimeStamp, sha256 with NULL parameters, one list of 4 values; token SignedData v3, RSA (sha256WithRSAEncryption), ESS v2, signingTime and CMSAlgorithmProtection; certificates x0 Gov-Testtimestamp-LZA, Governikus CA 8:PN and Governikus Root CA 3:PN; crls two id-pkix-ocsp-basic responses (OtherRevocationInfoFormat); genTime 2022-08-18T08:12:00Z, policy 1.2, accuracy 5 s
+
+file: example.tif
+sha256: 814d78962b0f8ac2bd63daf9f013ed0c07fe67fbfbfbc152b30a476304a0535d
+fact: the protected data, the 8 octets "TestData" (no TIFF despite the name); its SHA-256 hash is the third value of the list
+
+file: governikus-root-ca-3-pn.der
+sha256: c4d5c441ea6d243be800019fd2730af4feffd0a563d41f19375085992abdeb28
+fact: test trust anchor, cut out of the token: `openssl asn1parse -inform DER -in record.der -strparse 2605 -noout -out governikus-root-ca-3-pn.der`; self-signed Governikus Root CA 3:PN, serial 02563770b76e6b31. Test material only: taken from the token because no other source is at hand; the trust anchor of a real check never comes from a token.
+
+file: LICENSE
+sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+fact: Apache License 2.0 of ERVerifyTool
+
+verification_time: 2026-12-15T00:00:00Z (T_ref of the tests: after genTime, within the validity of all three certificates)
+expected: Indeterminate (SignedDataChoiceNotSupported for crls 0 and 1, CurrentRevocationDataMissing for x1) with policy 1.2 and no CRLs

@@ -1,0 +1,5 @@
+# Empty input.
+doc: 2e435f1bb89102bab60e6c98e0e24a85fdb6cc042457f93c57e978a905da8955
+record:
+expect: TruncatedDer
+detail: offset=0

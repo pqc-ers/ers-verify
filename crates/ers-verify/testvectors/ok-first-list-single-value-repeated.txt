@@ -1,0 +1,8 @@
+# The lists [h], [h]: the first is carried forward, the second then holds h twice: root H(h || h).
+alg: sha256
+doc: 34c97c33413d9d44be7130dd56846c91d9fe5bac68a4e363dd11ab16b5cf0490
+root: 63b7fb168ae7b5635fdc55f9d6a6bb9dadc3efab0b93c0179ef7c383fde09813
+list: 34c97c33413d9d44be7130dd56846c91d9fe5bac68a4e363dd11ab16b5cf0490
+list: 34c97c33413d9d44be7130dd56846c91d9fe5bac68a4e363dd11ab16b5cf0490
+expect: ok
+carried: yes

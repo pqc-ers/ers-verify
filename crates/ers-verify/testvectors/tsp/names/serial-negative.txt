@@ -1,0 +1,5 @@
+# N10: serial number ff 7f (negative, -129), shown as its content octets in lowercase hex, a leading 00 included.
+certificate: cert-name-serial-negative.der
+subject: "CN=pqc-ers Test TSA,O=pqc-ers Test PKI"
+issuer: "CN=pqc-ers Test TSA CA,O=pqc-ers Test PKI"
+serial: "ff7f"

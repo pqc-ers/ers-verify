@@ -1,0 +1,5 @@
+# N3: the attributes of one RDN are joined with "+" in DER order: CN first in the subject, UID first in the issuer.
+certificate: cert-name-multi-valued.der
+subject: "CN=a+UID=b"
+issuer: "UID=b+CN=aaaaaaaaaa"
+serial: "4003"

@@ -1,0 +1,3 @@
+# CN is a IA5String with the octet 80 (not in its alphabet): the certificate does not decode, no name is shown.
+certificate: cert-name-ia5-alphabet.der
+names: unavailable

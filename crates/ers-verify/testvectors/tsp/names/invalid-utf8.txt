@@ -1,0 +1,3 @@
+# N9b: CN is invalid UTF-8: the certificate does not decode, no name is shown.
+certificate: cert-name-invalid-utf8.der
+names: unavailable

@@ -1,0 +1,3 @@
+# N9c: data after the certificate: it does not decode, no name is shown.
+certificate: cert-name-trailing-data.der
+names: unavailable

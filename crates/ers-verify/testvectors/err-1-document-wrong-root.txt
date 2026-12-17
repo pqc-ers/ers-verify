@@ -1,0 +1,5 @@
+# Empty reduced hash tree with a root different from the document hash.
+alg: sha256
+doc: 34c97c33413d9d44be7130dd56846c91d9fe5bac68a4e363dd11ab16b5cf0490
+root: 46b6cd097180d97d5b13edb766e7c84b3454ec04dc1a54d76b793d5a55816c4c
+expect: RootMismatch

@@ -1,0 +1,11 @@
+# Store and check out text files with LF line endings on every platform.
+* text=auto eol=lf
+
+# Binary formats: no line ending conversion, no textual diff or merge.
+# DER-encoded ASN.1 (certificates, CRLs, CMS, time-stamp tokens, Evidence Records).
+*.der binary
+# RFC 3161 time-stamp query and response.
+*.tsq binary
+*.tsr binary
+# Evidence Records.
+*.ers binary

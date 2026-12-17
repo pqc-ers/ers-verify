@@ -1,0 +1,15 @@
+[package]
+name = "xtask"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0 OR MIT"
+publish = false
+description = "Developer tasks of ers-verify: reproduction check, cross-checks, Bouncy Castle Java fixture, tool versions"
+
+# Standard library only: no dependency on ers-verify (the cross-checks stay independent of it)
+# and no third-party crates.
+[dependencies]
+
+[lints]
+workspace = true

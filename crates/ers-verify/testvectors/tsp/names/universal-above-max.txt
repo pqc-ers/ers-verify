@@ -1,0 +1,3 @@
+# N5: CN is a UniversalString with the value 110000 (above U+10FFFF): the certificate does not decode, no name is shown.
+certificate: cert-name-universal-above-max.der
+names: unavailable
